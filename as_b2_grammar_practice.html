@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS — B2 Grammar Practice</title>
+<style>
+:root{--ink:#29243b;--muted:#77718a;--purple:#7561b5;--lav:#eee9fb;--pink:#f8e8f0;--line:#e6e0ef;--good:#21845b;--bad:#bd4961}
+*{box-sizing:border-box}body{margin:0;background:#f7f5fb;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#e9e2fa,#f9eaf1);padding:38px 20px 30px;text-align:center}
+header h1{font-size:clamp(30px,5vw,46px);margin:0 0 8px;letter-spacing:-1px}header p{margin:0;color:#615a74}
+main{max-width:900px;margin:26px auto;padding:0 16px 50px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #3a28500a}
+h2{font-size:22px;margin:0 0 4px} .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.progress{height:9px;background:#eeeaf4;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:var(--purple);transition:.25s}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.counter{font-weight:700;color:var(--purple)}
+.question{padding:15px 0;border-top:1px solid var(--line)}.question:first-of-type{border-top:0}
+.prompt{font-weight:650;margin-bottom:10px}.options{display:grid;gap:8px}
+label.option{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:11px;cursor:pointer}
+label.option:hover{background:#faf8ff;border-color:#c9bce9}input[type=radio]{accent-color:var(--purple)}
+input[type=text],textarea{width:100%;border:1px solid #dcd5e8;border-radius:10px;padding:11px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--purple);color:white;font-weight:650;font:inherit;cursor:pointer}
+button:hover{filter:brightness(.96)}button.secondary{background:var(--lav);color:#51427e}button.ghost{background:transparent;color:var(--purple);padding:6px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.feedback{font-size:14px;margin-top:8px;font-weight:650}.correct{color:var(--good)}.incorrect{color:var(--bad)}.answer{font-size:14px;color:var(--good);margin-top:7px}
+.result{display:none;background:#f1edf9;border-radius:14px;padding:18px;margin-top:18px}
+.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){.panel{padding:17px}header{padding:30px 16px}}
+</style>
+</head>
+<body>
+<header><h1>AS — B2 Grammar Practice</h1><p>Understand the functions of AS • Practise in context • Check your answers</p></header>
+<main>
+<section class="panel">
+ <div class="topline"><strong>Your progress</strong><span class="counter" id="progressText">0 / 22 answered</span></div>
+ <div class="progress"><div class="bar" id="progressBar"></div></div>
+ <p class="small">Complete the multiple-choice questions and sentence transformations. You can check each section separately.</p>
+</section>
+<section class="panel" id="mc">
+<h2>1. Choose the correct option</h2><p class="sub">Choose the best answer to complete each sentence.</p>
+<div id="mcQuestions"></div>
+<div class="actions"><button onclick="checkMC()">Check answers</button><button class="secondary" onclick="resetMC()">Reset section</button></div><div class="result" id="mcResult"></div>
+</section>
+<section class="panel" id="fill">
+<h2>2. Complete the sentences</h2><p class="sub">Type the missing AS expression. Spelling matters.</p>
+<div id="fillQuestions"></div>
+<div class="actions"><button onclick="checkFill()">Check answers</button><button class="secondary" onclick="resetFill()">Reset section</button></div><div class="result" id="fillResult"></div>
+</section>
+<section class="panel" id="correct">
+<h2>3. Find and correct the mistakes</h2><p class="sub">Rewrite each sentence correctly.</p>
+<div id="correctQuestions"></div>
+<div class="actions"><button onclick="showCorrections()">Show suggested answers</button><button class="secondary" onclick="resetCorrections()">Reset section</button></div>
+</section>
+<section class="panel" id="rewrite">
+<h2>4. Sentence transformation</h2><p class="sub">Rewrite each sentence using the expression in brackets.</p>
+<div id="rewriteQuestions"></div>
+<div class="actions"><button onclick="showRewrites()">Show model answers</button><button class="secondary" onclick="resetRewrites()">Reset section</button></div>
+</section>
+<section class="panel" id="translate">
+<h2>5. Translation challenge</h2><p class="sub">Translate into English using a suitable AS construction.</p>
+<div id="translateQuestions"></div>
+<div class="actions"><button onclick="showTranslations()">Show model answers</button><button class="secondary" onclick="resetTranslations()">Reset section</button></div>
+</section>
+<section class="panel">
+<h2>6. Speaking challenge</h2><p class="sub">Answer each question in 2–3 sentences. Try to use at least one AS construction in every answer.</p>
+<div id="speakingQuestions"></div>
+</section>
+<footer>AS • B2 English Grammar • @aniway.english</footer>
+</main>
+<script>
+const mc=[
+["She works ___ a marketing manager.",["as","like","such as"],0],
+["___ I was feeling unwell, I decided to stay home.",["As if","As","As though"],1],
+["He spends money ___ he were a millionaire.",["as long as","as if","as soon as"],1],
+["You can borrow my laptop ___ you return it tomorrow.",["as far as","as long as","as well as"],1],
+["I prefer reading books ___ watching TV.",["as opposed to","as a result","as of"],0],
+["Please contact me ___ you receive the documents.",["as much as","as soon as","as usual"],1],
+["She speaks Spanish ___ well as French.",["as","such","so"],0],
+["___ I know, the meeting has been cancelled.",["As far as","As long as","As much as"],0],
+["The project is ___ good as finished.",["as","such","like"],0],
+["He is interested in outdoor activities ___ hiking and cycling.",["as if","such as","as of"],1]
+];
+const fill=[
+["I'll support you ________ you are honest with me.","as long as"],
+["She looked ________ she hadn't slept for days.","as if"],
+["________ the weather was terrible, we cancelled the trip.","as"],
+["________ I can remember, we've known each other since school.","as far as"],
+["He enjoys cooking ________ eating out.","as well as"],
+["The new regulations will come into force ________ January 1st.","as of"],
+["________ I admire her, I don't agree with her opinion.","as much as"]
+];
+const corrections=[
+["She works like a doctor in a local hospital.","She works as a doctor in a local hospital."],
+["I'll call you as soon as I will arrive.","I'll call you as soon as I arrive."],
+["He talks as if he knows everything, but he doesn't.","He talks as if he knew everything, but he doesn't."],
+["As well as speak English, she speaks French.","As well as speaking English, she speaks French."],
+["This task isn't so difficult as I expected.","This task isn't as difficult as I expected."]
+];
+const rewrites=[
+["Because she was exhausted, she went straight to bed. (AS)","As she was exhausted, she went straight to bed."],
+["You can stay here, but only if you keep quiet. (AS LONG AS)","You can stay here as long as you keep quiet."],
+["He is much less experienced than his colleague. (NOT AS ... AS)","He isn't as experienced as his colleague."],
+["I will tell you immediately after I find out. (AS SOON AS)","I'll tell you as soon as I find out."],
+["She behaves in a way that suggests she owns the place. (AS IF)","She behaves as if she owned the place."],
+["I enjoy swimming and I also enjoy running. (AS WELL AS)","I enjoy swimming as well as running."],
+["In my opinion, we should postpone the meeting. (AS FAR AS)","As far as I'm concerned, we should postpone the meeting."],
+["The task was almost completed. (AS GOOD AS)","The task was as good as completed."]
+];
+const translations=[
+["Насколько я знаю, она работает переводчиком.","As far as I know, she works as a translator."],
+["Ты можешь воспользоваться моей машиной при условии, что будешь осторожен.","You can use my car as long as you are careful."],
+["Он смотрел на меня так, будто никогда раньше меня не видел.","He looked at me as if he had never seen me before."],
+["По мере того как дети взрослеют, их интересы меняются.","As children grow older, their interests change."],
+["Как бы я ни старалась, я не могу его понять.","As much as I try, I can't understand him."],
+["Я предпочитаю работать самостоятельно, а не в команде.","I prefer working independently as opposed to working in a team."],
+["Она не такая общительная, как её сестра.","She isn't as sociable as her sister."],
+["Позвони мне, как только доберёшься домой.","Call me as soon as you get home."]
+];
+const speaking=["What would you do if you had as much money as a millionaire?","Do you think people become more confident as they get older?","What do you enjoy doing as opposed to working?","Would you trust someone who behaves as if they know everything?","As far as you're concerned, what makes a good friend?"];
+function renderMC(){document.getElementById('mcQuestions').innerHTML=mc.map((q,i)=>`<div class="question"><div class="prompt">${i+1}. ${q[0]}</div><div class="options">${q[1].map((o,j)=>`<label class="option"><input type="radio" name="mc${i}" value="${j}" onchange="updateProgress()"> ${o}</label>`).join('')}</div><div id="mcf${i}" class="feedback"></div></div>`).join('')}
+function renderInputs(id,data,prefix){document.getElementById(id).innerHTML=data.map((q,i)=>`<div class="question"><div class="prompt">${i+1}. ${q[0]}</div><input id="${prefix}${i}" type="text" placeholder="Your answer..." oninput="updateProgress()"><div id="${prefix}f${i}" class="feedback"></div></div>`).join('')}
+function renderModel(id,data,prefix){document.getElementById(id).innerHTML=data.map((q,i)=>`<div class="question"><div class="prompt">${i+1}. ${q[0]}</div><textarea id="${prefix}${i}" placeholder="Write your answer..."></textarea><div id="${prefix}a${i}" class="answer" style="display:none"></div></div>`).join('')}
+function updateProgress(){let n=0;for(let i=0;i<mc.length;i++)if(document.querySelector(`input[name=mc${i}]:checked`))n++;for(let i=0;i<fill.length;i++)if(document.getElementById('fi'+i).value.trim())n++;document.getElementById('progressText').textContent=n+' / 17 answered';document.getElementById('progressBar').style.width=(n/17*100)+'%'}
+function checkMC(){let score=0;mc.forEach((q,i)=>{let v=document.querySelector(`input[name=mc${i}]:checked`);let el=document.getElementById('mcf'+i);if(v&&+v.value===q[2]){score++;el.className='feedback correct';el.textContent='Correct!'}else{el.className='feedback incorrect';el.textContent='Correct answer: '+q[1][q[2]]}});let r=document.getElementById('mcResult');r.style.display='block';r.innerHTML=`<strong>Score: ${score} / ${mc.length}</strong>`}
+function checkFill(){let score=0;fill.forEach((q,i)=>{let v=document.getElementById('fi'+i).value.trim().toLowerCase().replace(/[.!?]$/,'');let ok=v===q[1];if(ok)score++;let el=document.getElementById('fif'+i);el.className='feedback '+(ok?'correct':'incorrect');el.textContent=ok?'Correct!':'Suggested answer: '+q[1]});let r=document.getElementById('fillResult');r.style.display='block';r.innerHTML=`<strong>Score: ${score} / ${fill.length}</strong>`}
+function showModels(data,prefix){data.forEach((q,i)=>{let el=document.getElementById(prefix+'a'+i);el.style.display='block';el.textContent='Model answer: '+q[1]})}
+function showCorrections(){showModels(corrections,'co')}
+function showRewrites(){showModels(rewrites,'rw')}
+function showTranslations(){showModels(translations,'tr')}
+function resetMC(){document.querySelectorAll('#mc input').forEach(x=>x.checked=false);document.querySelectorAll('#mc .feedback').forEach(x=>x.textContent='');document.getElementById('mcResult').style.display='none';updateProgress()}
+function resetFill(){fill.forEach((_,i)=>{document.getElementById('fi'+i).value='';document.getElementById('fif'+i).textContent='' });document.getElementById('fillResult').style.display='none';updateProgress()}
+function resetModels(data,prefix){data.forEach((_,i)=>{document.getElementById(prefix+i).value='';let a=document.getElementById(prefix+'a'+i);a.style.display='none';a.textContent=''})}
+function resetCorrections(){resetModels(corrections,'co')}
+function resetRewrites(){resetModels(rewrites,'rw')}
+function resetTranslations(){resetModels(translations,'tr')}
+renderMC();renderInputs('fillQuestions',fill,'fi');renderModel('correctQuestions',corrections,'co');renderModel('rewriteQuestions',rewrites,'rw');renderModel('translateQuestions',translations,'tr');
+document.getElementById('speakingQuestions').innerHTML=speaking.map((q,i)=>`<div class="question"><div class="prompt">${i+1}. ${q}</div><textarea placeholder="Your answer..."></textarea></div>`).join('');
+</script>
+</body></html>
