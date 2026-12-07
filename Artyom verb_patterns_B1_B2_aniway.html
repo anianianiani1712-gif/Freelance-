@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERB PATTERNS · B1–B2</title>
+<style>
+:root{--ink:#29253a;--muted:#716c80;--line:#e8e1ef;--lav:#e9e0fb;--lav2:#f4effb;--berry:#89599f;--mint:#e4f3eb;--rose:#fae8ed;--gold:#fff1cf}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8f4ff,#fff9fb 58%,#f2faf6);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:26px 18px 55px}.hero{padding:34px;border-radius:26px;background:linear-gradient(120deg,#e8def8,#f7e6ef 65%,#e3f1e9);margin-bottom:20px}
+.eyebrow,.tag{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:850;color:#805b95}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.03;letter-spacing:-.04em;margin:12px 0}
+.hero p{max-width:720px;color:#625a70;margin:0;font-size:17px}.pill{display:inline-block;margin-top:18px;padding:7px 12px;border-radius:99px;background:#ffffffa8;font-size:12px;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:99px;font-weight:750;cursor:pointer}.tab.active{background:var(--ink);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:21px;padding:23px;margin:14px 0;box-shadow:0 8px 26px #49366a09}
+h2{font-size:22px;line-height:1.2;margin:0 0 9px;letter-spacing:-.02em}h3{font-size:17px;margin:18px 0 8px}.sub{color:var(--muted);margin:0 0 14px}
+.rule{background:var(--lav2);border-left:4px solid var(--berry);border-radius:11px;padding:13px 15px;margin:13px 0}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}.ex{background:#fcfbff;border:1px solid #eee8f5;border-radius:12px;padding:12px 14px}.ex b{color:#79518e}
+.num{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:10px;background:var(--lav);color:#694783;margin-right:7px;font-size:15px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f6f2fb;color:#644a78}
+.note{padding:14px 16px;border-radius:13px;background:var(--gold);margin-top:14px}.warning{background:var(--rose);padding:14px 16px;border-radius:13px;margin-top:14px}
+.exercise{border:1px solid var(--line);border-radius:15px;padding:17px;margin:13px 0}.qtop{display:flex;justify-content:space-between;gap:10px}.qnum{font-size:11px;font-weight:850;color:var(--berry);letter-spacing:.12em}.question{font-weight:650;margin:9px 0 12px}
+.options{display:flex;gap:8px;flex-wrap:wrap}.opt{border:1px solid #ded6e8;background:white;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--ink);font:inherit;font-size:14px}.opt.selected{background:var(--lav);border-color:var(--berry)}.opt.correct{background:var(--mint);border-color:#71b18e}.opt.wrong{background:var(--rose);border-color:#d78b9a}
+input[type=text]{width:100%;padding:11px 12px;border:1px solid #ddd4e8;border-radius:10px;font:inherit;color:var(--ink)}.feedback{font-size:13px;color:var(--muted);margin-top:9px;min-height:19px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.primary,.secondary{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--ink);color:white}.secondary{background:var(--lav2);color:var(--ink)}
+.progress{height:7px;background:#eee8f3;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b76b8,#d68cae)}
+.score{display:none;background:var(--mint);padding:15px;border-radius:13px;font-weight:750}.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:#93899d;font-size:12px;margin-top:30px}
+@media(max-width:600px){.wrap{padding:14px 11px 40px}.hero{padding:24px 20px}.card{padding:17px}}
+
+
+.pair-builder{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pair-pick-col,.pair-pool-wrap{min-width:0;background:#faf8fd;border:1px solid var(--line);border-radius:14px;padding:13px}
+.pair-pick-col h3,.pair-pool-wrap h3{margin:2px 0 10px;font-size:13px;letter-spacing:.06em;color:#75578b}
+.match-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e5deed;border-radius:10px;padding:9px 10px;margin:7px 0;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+.match-item.selected{background:var(--lav);border-color:var(--berry);box-shadow:0 0 0 2px #89599f18}
+.match-item.used{opacity:.38;cursor:default;text-decoration:line-through}
+.pair-pool{display:flex;flex-wrap:wrap;gap:9px;min-height:55px;align-items:flex-start}
+.pair-chip{background:#fff;border:1px solid #cfc2dd;border-radius:12px;padding:10px 13px;min-width:145px;max-width:100%;cursor:grab;box-shadow:0 3px 10px #49366a0b;touch-action:pan-y}
+.pair-chip:active{cursor:grabbing}
+.pair-chip strong{display:block;color:#694783}
+.pair-chip span{display:block;font-size:12px;color:var(--muted)}
+.pair-chip.picked{outline:3px solid #9b78b8;background:#f6f0ff}
+.pair-chip.correct{cursor:default;opacity:1}
+.pair-chip.correct.cat-to,
+.pair-chip.correct.cat-ing,
+.pair-chip.correct.cat-bare{background:#e8f4e9;border-color:#8cbd92;color:#376b40}
+.drop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.drop-col{min-width:0;min-height:155px;border:2px dashed #cfc4dc;border-radius:15px;padding:12px;background:#fbf9fe;transition:background .15s,border-color .15s}
+.drop-col h3{font-size:18px;margin:0;color:#75578b;letter-spacing:.06em}
+.drop-col p{font-size:12px;color:var(--muted);margin:2px 0 10px}
+.drop-col.drag-over{background:#f0e9fb;border-color:#89599f}
+.drop-col.correct-zone{border-style:solid;border-color:#b9d7c2}
+.drop-items{display:flex;flex-direction:column;gap:7px}
+.drop-items .pair-chip{min-width:0;width:100%;cursor:default;box-shadow:none}
+.drop-items .pair-chip span{color:inherit;opacity:.8}
+@media(max-width:680px){.pair-builder{grid-template-columns:1fr}.drop-grid{grid-template-columns:1fr}.drop-col{min-height:105px}.pair-chip{min-width:0}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+ <div class="eyebrow">Grammar lab · B1–B2</div>
+ <h1>VERB<br><span style="color:#865b9d">PATTERNS</span></h1>
+ <p>Почему после одного глагола нужен <b>to do</b>, после другого — <b>doing</b>, а после третьего — просто <b>do</b>? Разбираем управление глаголов и тренируемся выбирать правильную форму.</p>
+ <span class="pill">INFINITIVE · GERUND · BARE INFINITIVE</span>
+</header>
+<nav class="tabs"><button class="tab active" data-tab="theory">Теория</button><button class="tab" data-tab="practice">Практика · выбор</button><button class="tab" data-tab="typing">Вписать форму</button><button class="tab" data-tab="matching">Глагол · перевод · управление</button></nav>
+
+<section id="theory" class="panel active">
+ <div class="card">
+  <div class="tag">The big idea</div><h2>Что такое verb patterns?</h2>
+  <p>В английском языке некоторые глаголы «управляют» формой следующего глагола. После первого глагола мы выбираем одну из трёх моделей:</p>
+  <div class="examples">
+   <div class="ex"><div class="tag">To-infinitive</div><h2>to do</h2><b>I decided to leave.</b><br><span class="small">Я решил уйти.</span></div>
+   <div class="ex"><div class="tag">Gerund</div><h2>doing</h2><b>I enjoy reading.</b><br><span class="small">Мне нравится читать.</span></div>
+   <div class="ex"><div class="tag">Bare infinitive</div><h2>do</h2><b>You must leave.</b><br><span class="small">Ты должен уйти.</span></div>
+  </div>
+  <div class="rule"><b>Главное:</b> не переводим форму дословно с русского. Учим глагол вместе с его моделью: <i>decide to do</i>, <i>enjoy doing</i>, <i>must do</i>.</div>
+ </div>
+
+ <div class="card">
+  <h2><span class="num">01</span>Verb + to-infinitive</h2>
+  <p class="sub">После этих глаголов обычно используется инфинитив с частицей <b>to</b>.</p>
+  <div class="tablewrap"><table><tr><th>Глагол / конструкция</th><th>Пример</th></tr>
+  <tr><td>want, would like, hope</td><td>I hope <b>to see</b> you soon.</td></tr>
+  <tr><td>decide, plan, agree</td><td>They decided <b>to move</b>.</td></tr>
+  <tr><td>promise, offer, refuse</td><td>She refused <b>to answer</b>.</td></tr>
+  <tr><td>manage, fail, afford</td><td>He managed <b>to solve</b> it.</td></tr>
+  <tr><td>expect, learn, seem</td><td>We expect <b>to finish</b> by Friday.</td></tr>
+  <tr><td>choose, pretend, tend</td><td>He pretended <b>to be</b> asleep.</td></tr></table></div>
+  <div class="note"><b>Запоминай блоками:</b> decide to do · hope to do · manage to do · refuse to do · afford to do.</div>
+ </div>
+
+ <div class="card">
+  <h2><span class="num">02</span>Verb + gerund (-ing)</h2>
+  <p class="sub">После этих глаголов используется герундий — форма V-ing.</p>
+  <div class="tablewrap"><table><tr><th>Глагол / конструкция</th><th>Пример</th></tr>
+  <tr><td>enjoy, dislike, can't stand</td><td>I enjoy <b>cooking</b>.</td></tr>
+  <tr><td>avoid, admit, deny</td><td>He denied <b>taking</b> the money.</td></tr>
+  <tr><td>suggest, recommend</td><td>She suggested <b>going</b> by train.</td></tr>
+  <tr><td>consider, imagine, mind</td><td>Would you mind <b>waiting</b>?</td></tr>
+  <tr><td>finish, keep, practise</td><td>Keep <b>trying</b>!</td></tr>
+  <tr><td>miss, postpone, risk</td><td>They postponed <b>making</b> a decision.</td></tr></table></div>
+  <div class="note"><b>Запоминай блоками:</b> enjoy doing · avoid doing · suggest doing · mind doing · finish doing.</div>
+ </div>
+
+ <div class="card">
+  <h2><span class="num">03</span>Verb + bare infinitive (без to)</h2>
+  <p class="sub">Bare infinitive — начальная форма глагола без частицы <b>to</b>.</p>
+  <h3>После модальных глаголов</h3>
+  <div class="examples">
+   <div class="ex">You <b>must leave</b> now.</div><div class="ex">She <b>can drive</b>.</div><div class="ex">We <b>should talk</b>.</div>
+  </div>
+  <h3>После let и make + object</h3>
+  <div class="examples">
+   <div class="ex">Let me <b>explain</b>.</div><div class="ex">My parents made me <b>apologise</b>.</div>
+  </div>
+  <h3>После глаголов восприятия: see, hear, watch, feel</h3>
+  <div class="examples">
+   <div class="ex">I saw him <b>cross</b> the street.</div><div class="ex">We heard someone <b>shout</b>.</div>
+  </div>
+  <div class="warning"><b>Но:</b> в пассивной конструкции после <i>make</i> частица <i>to</i> возвращается: <b>He was made to apologise.</b></div>
+ </div>
+
+ <div class="card">
+  <h2><span class="num">04</span>Verb + object + to-infinitive</h2>
+  <p class="sub">После некоторых глаголов сначала ставим дополнение (кого?), а затем инфинитив с to.</p>
+  <div class="tablewrap"><table><tr><th>Модель</th><th>Пример</th></tr>
+  <tr><td>ask / tell / advise + someone + to do</td><td>She told me <b>to wait</b>.</td></tr>
+  <tr><td>want / would like + someone + to do</td><td>I want you <b>to listen</b>.</td></tr>
+  <tr><td>encourage / invite / persuade + someone + to do</td><td>They encouraged him <b>to apply</b>.</td></tr>
+  <tr><td>allow / remind / warn + someone + to do</td><td>Remind me <b>to call</b> her.</td></tr></table></div>
+  <div class="rule"><b>Сравни:</b><br>I agreed <b>to help</b>. — Я согласился помочь.<br>I persuaded him <b>to help</b>. — Я убедил его помочь.<br>Во втором примере есть дополнение <i>him</i>.</div>
+ </div>
+
+ <div class="card">
+  <h2><span class="num">05</span>Both forms — иногда возможны обе</h2>
+  <p class="sub">С некоторыми глаголами можно использовать и gerund, и to-infinitive. Иногда значение почти не меняется, а иногда меняется существенно.</p>
+  <div class="tablewrap"><table><tr><th>Глагол</th><th>V-ing</th><th>to + infinitive</th></tr>
+  <tr><td>like / love / hate / prefer</td><td>Общее предпочтение / удовольствие<br><b>I like swimming.</b></td><td>Часто конкретная ситуация или привычка<br><b>I like to swim in the morning.</b></td></tr>
+  <tr><td>start / begin / continue</td><td colspan="2">Обычно значение почти не меняется: <b>It started raining / to rain.</b></td></tr>
+  <tr><td>remember</td><td>Помнить о прошлом действии<br><b>I remember meeting her.</b></td><td>Не забыть сделать<br><b>Remember to lock the door.</b></td></tr>
+  <tr><td>forget</td><td>Забыть, что уже делал<br><b>I'll never forget visiting Rome.</b></td><td>Забыть сделать<br><b>I forgot to call him.</b></td></tr>
+  <tr><td>stop</td><td>Прекратить действие<br><b>He stopped smoking.</b></td><td>Остановиться, чтобы сделать другое<br><b>He stopped to smoke.</b></td></tr>
+  <tr><td>try</td><td>Попробовать как способ / эксперимент<br><b>Try restarting the app.</b></td><td>Постараться, приложить усилие<br><b>I tried to open the door.</b></td></tr>
+  <tr><td>regret</td><td>Сожалеть о прошлом действии<br><b>I regret saying that.</b></td><td>С сожалением сообщать<br><b>We regret to inform you...</b></td></tr>
+  <tr><td>go on</td><td>Продолжать то же действие<br><b>She went on talking.</b></td><td>Перейти к следующему действию<br><b>She went on to explain the plan.</b></td></tr></table></div>
+  <div class="note"><b>Экзаменационный совет:</b> особенно внимательно учи пары remember, forget, stop, try, regret и go on — здесь выбор формы меняет смысл.</div>
+ </div>
+
+ <div class="card">
+  <h2>Quick reference — три модели</h2>
+  <div class="tablewrap"><table><tr><th>Модель</th><th>Примеры глаголов</th><th>Пример</th></tr>
+  <tr><td><b>verb + to do</b></td><td>decide, hope, refuse, manage</td><td>She managed <b>to escape</b>.</td></tr>
+  <tr><td><b>verb + doing</b></td><td>enjoy, avoid, suggest, admit</td><td>He admitted <b>lying</b>.</td></tr>
+  <tr><td><b>verb + do</b></td><td>can, must, should; let, make + object</td><td>They made us <b>wait</b>.</td></tr>
+  <tr><td><b>verb + object + to do</b></td><td>tell, ask, advise, encourage</td><td>She advised me <b>to rest</b>.</td></tr></table></div>
+ </div>
+ <div class="actions"><button class="primary" onclick="showTab('practice')">Перейти к практике →</button></div>
+</section>
+
+<section id="practice" class="panel">
+ <div class="card">
+  <div class="tag">Extended practice · B1–B2</div>
+  <h2>Большая тренировка verb patterns</h2>
+  <p class="sub">48 заданий в четырёх отдельных блоках. Выполняй по порядку: сначала модели 1–3, затем object + infinitive, потом глаголы с изменением значения и в конце общий микс.</p>
+  <div class="rule"><b>Как работать:</b> выбери один ответ в каждом вопросе и нажми «Проверить этот блок». После проверки увидишь правильные ответы и объяснения. Можно сбросить и пройти блок заново.</div>
+ </div>
+
+ <div class="card">
+  <div class="tag">Section 1 · Blocks 1, 2 & 3</div>
+  <h2>To-infinitive, Gerund or Bare infinitive?</h2>
+  <p class="sub">18 вопросов на выбор правильной модели: verb + to do, verb + doing или verb + do.</p>
+  <div id="practice123"></div>
+  <div class="actions"><button class="primary" onclick="checkSection('s123')">Проверить блок 1–3</button><button class="secondary" onclick="resetSection('s123')">Сбросить</button></div>
+  <div class="score" id="score-s123"></div>
+ </div>
+
+ <div class="card">
+  <div class="tag">Section 2 · Block 4</div>
+  <h2>Verb + object + to-infinitive</h2>
+  <p class="sub">8 вопросов. Не забудь: после tell / ask / advise / encourage и других подобных глаголов часто нужен объект перед инфинитивом.</p>
+  <div id="practice4"></div>
+  <div class="actions"><button class="primary" onclick="checkSection('s4')">Проверить блок 4</button><button class="secondary" onclick="resetSection('s4')">Сбросить</button></div>
+  <div class="score" id="score-s4"></div>
+ </div>
+
+ <div class="card">
+  <div class="tag">Section 3 · Block 5</div>
+  <h2>Gerund or to-infinitive — does the meaning change?</h2>
+  <p class="sub">10 вопросов на remember, forget, stop, try, regret, go on, mean и другие глаголы, после которых выбор формы влияет на значение.</p>
+  <div id="practice5"></div>
+  <div class="actions"><button class="primary" onclick="checkSection('s5')">Проверить блок 5</button><button class="secondary" onclick="resetSection('s5')">Сбросить</button></div>
+  <div class="score" id="score-s5"></div>
+ </div>
+
+ <div class="card">
+  <div class="tag">Final challenge · Mixed practice</div>
+  <h2>Final mix</h2>
+  <p class="sub">12 вопросов вперемешку по всем пяти блокам. Здесь нужно самостоятельно определить нужную модель и значение.</p>
+  <div id="practiceMix"></div>
+  <div class="actions"><button class="primary" onclick="checkSection('mix')">Проверить финальный микс</button><button class="secondary" onclick="resetSection('mix')">Сбросить</button></div>
+  <div class="score" id="score-mix"></div>
+ </div>
+</section>
+
+<section id="typing" class="panel">
+ <div class="card">
+  <div class="tag">Active recall · B1–B2</div>
+  <h2>Впиши правильную форму сам</h2>
+  <p class="sub">Здесь нет вариантов ответа: самостоятельно впиши форму глагола — с to, с -ing или без частицы to. В заданиях с объектом не пропускай его.</p>
+  <div class="rule"><b>Подсказка:</b> сначала найди глагол управления, затем определи модель. Например: <i>They decided ___ (leave)</i> → <b>to leave</b>.</div>
+  <div id="typingQuestions"></div>
+  <div class="actions"><button class="primary" onclick="checkTyping()">Проверить ответы</button><button class="secondary" onclick="resetTyping()">Начать заново</button></div>
+  <div class="score" id="typingScore"></div>
+ </div>
+</section>
+
+<section id="matching" class="panel">
+ <div class="card">
+  <div class="tag">Vocabulary builder · verb patterns</div>
+  <h2>Соедини глагол с переводом и определи управление</h2>
+  <p class="sub">Сначала выбери английский глагол и соответствующий русский перевод. Собери пару, затем перетащи её в правильную колонку: TO, -ING или BARE.</p>
+  <div class="rule"><b>Шаг 1.</b> Выбери глагол и его перевод в первых двух списках, затем нажми «Собрать пару».<br><b>Шаг 2.</b> Перетащи готовую пару в одну из трёх колонок. На телефоне можно сначала нажать на пару, а затем на нужную колонку.</div>
+  <div class="pair-builder">
+   <div class="pair-pick-col"><h3>1. VERB</h3><div id="matchWords"></div></div>
+   <div class="pair-pick-col"><h3>2. ПЕРЕВОД</h3><div id="matchTranslations"></div></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="makeVerbPair()">Собрать пару →</button><button class="secondary" onclick="resetMatching()">Начать заново</button></div>
+  <div class="pair-pool-wrap">
+   <h3>ГОТОВЫЕ ПАРЫ — ПЕРЕТАЩИ ИХ В КОЛОНКУ</h3>
+   <div id="pairPool" class="pair-pool"><span class="small">Здесь появятся собранные пары.</span></div>
+  </div>
+  <div class="drop-grid">
+   <div class="drop-col" data-pattern="to" onclick="tapDrop('to')">
+    <h3>TO</h3><p>verb + to do<br><span class="small">decide to leave</span></p><div class="drop-items" id="dropTo"></div>
+   </div>
+   <div class="drop-col" data-pattern="ing" onclick="tapDrop('ing')">
+    <h3>-ING</h3><p>verb + doing<br><span class="small">enjoy reading</span></p><div class="drop-items" id="dropIng"></div>
+   </div>
+   <div class="drop-col" data-pattern="bare" onclick="tapDrop('bare')">
+    <h3>BARE</h3><p>verb + do<br><span class="small">let him go</span></p><div class="drop-items" id="dropBare"></div>
+   </div>
+  </div>
+  <div class="small" id="matchStatus">Правильно распределено: 0 из 12</div>
+  <div class="feedback" id="matchFeedback" aria-live="polite">Начни с выбора глагола и перевода.</div>
+ </div>
+</section>
+<footer>ANIWAY · ENGLISH GRAMMAR LAB</footer>
+</div>
+<script>
+const tabBtns=document.querySelectorAll('.tab');
+function showTab(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+ tabBtns.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+tabBtns.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+const banks={
+ s123:{root:'practice123',score:'score-s123',questions:[
+ ["I hope ___ my driving test this time.",["passing","to pass","pass"],1,"Hope + to-infinitive: hope to pass."],
+ ["She avoids ___ about her previous job.",["talking","to talk","talk"],0,"Avoid is followed by a gerund: avoid talking."],
+ ["Our coach made us ___ the exercise again.",["repeat","to repeat","repeating"],0,"Make + object + bare infinitive: made us repeat."],
+ ["They managed ___ the last train.",["catching","catch","to catch"],2,"Manage is followed by to-infinitive."],
+ ["Would you mind ___ a little quieter?",["to speak","speaking","speak"],1,"Mind is followed by a gerund."],
+ ["You must ___ your seat belt.",["wearing","to wear","wear"],2,"After a modal verb, use the bare infinitive."],
+ ["He denied ___ the confidential email.",["to send","sending","send"],1,"Deny is followed by a gerund."],
+ ["We can't afford ___ another mistake.",["making","make","to make"],2,"Afford is followed by to-infinitive."],
+ ["Let me ___ you with those bags.",["help","to help","helping"],0,"Let + object + bare infinitive."],
+ ["She offered ___ us to the station.",["driving","drive","to drive"],2,"Offer is followed by to-infinitive."],
+ ["I really enjoy ___ documentaries in English.",["watching","to watch","watch"],0,"Enjoy is followed by a gerund."],
+ ["You should ___ to your teacher about it.",["talking","talk","to talk"],1,"After should, use the bare infinitive."],
+ ["He refused ___ responsibility for the mistake.",["taking","take","to take"],2,"Refuse is followed by to-infinitive."],
+ ["Have you finished ___ the report?",["writing","to write","write"],0,"Finish is followed by a gerund."],
+ ["The film made everyone ___.",["to cry","crying","cry"],2,"Make + object + bare infinitive."],
+ ["I can't imagine ___ in such a remote place.",["to live","living","live"],1,"Imagine is followed by a gerund."],
+ ["They agreed ___ the costs.",["sharing","share","to share"],2,"Agree is followed by to-infinitive."],
+ ["She kept ___ even though she was exhausted.",["to work","working","work"],1,"Keep is followed by a gerund."]
+ ]},
+ s4:{root:'practice4',score:'score-s4',questions:[
+ ["The doctor advised ___ more exercise.",["me doing","me to do","to me do"],1,"Advise + object + to-infinitive: advised me to do."],
+ ["My parents encouraged ___ for the exchange programme.",["me to apply","that I applying","me apply"],0,"Encourage + object + to-infinitive."],
+ ["The teacher reminded ___ our homework.",["us completing","to us complete","us to complete"],2,"Remind + object + to-infinitive."],
+ ["I persuaded ___ a second chance.",["him to give me","him giving me","to him give me"],0,"Persuade + object + to-infinitive."],
+ ["They warned ___ too close to the edge.",["us not to stand","us not standing","not us stand"],0,"Warn + object + (not) to-infinitive."],
+ ["The manager asked ___ until the end of the meeting.",["everyone to stay","everyone staying","to everyone stay"],0,"Ask + object + to-infinitive."],
+ ["Her parents don't allow ___ out late on weekdays.",["her staying","her to stay","to her stay"],1,"Allow + object + to-infinitive."],
+ ["I would like ___ me the truth.",["you telling","you tell","you to tell"],2,"Would like + object + to-infinitive."]
+ ]},
+ s5:{root:'practice5',score:'score-s5',questions:[
+ ["I remember ___ him at the school concert when we were children.",["to meet","meeting"],1,"Remember doing = помнить прошлый опыт."],
+ ["Please remember ___ the door before you leave.",["locking","to lock"],1,"Remember to do = не забыть выполнить действие."],
+ ["She stopped ___ coffee because it made her anxious.",["drinking","to drink"],0,"Stop doing = прекратить привычку / действие."],
+ ["We stopped ___ some water during the hike.",["buying","to buy"],1,"Stop to do = остановиться, чтобы сделать что-то ещё."],
+ ["If the screen freezes, try ___ the app.",["restarting","to restart"],0,"Try doing = попробовать метод / эксперимент."],
+ ["He tried ___ the window, but it was stuck.",["opening","to open"],1,"Try to do = попытаться, приложить усилие."],
+ ["I regret ___ you that your application was unsuccessful.",["telling","to tell"],1,"Regret to do = с сожалением сообщать (обычно формально)."],
+ ["I regret ___ so rudely to my friend yesterday.",["speaking","to speak"],0,"Regret doing = сожалеть о прошлом поступке."],
+ ["After introducing the topic, the speaker went on ___ the main findings.",["explaining","to explain"],1,"Go on to do = перейти к следующему действию."],
+ ["She went on ___ for another twenty minutes.",["talking","to talk"],0,"Go on doing = продолжать то же действие."]
+ ]},
+ mix:{root:'practiceMix',score:'score-mix',questions:[
+ ["The students were asked ___ their phones outside the classroom.",["to leave","leaving","leave"],0,"Ask + object + to-infinitive: were asked to leave."],
+ ["I strongly recommend ___ this book before the exam.",["to read","reading","read"],1,"Recommend is followed by a gerund."],
+ ["You had better ___ a taxi; it's getting late.",["taking","to take","take"],2,"Had better + bare infinitive."],
+ ["He promised ___ the documents by Friday.",["sending","send","to send"],2,"Promise + to-infinitive."],
+ ["I heard someone ___ my name, so I turned around.",["to call","call","called"],1,"Hear + object + bare infinitive for the action as a whole."],
+ ["She apologised for ___ the deadline.",["missing","to miss","miss"],0,"After the preposition for, use a gerund."],
+ ["The film was so funny that it made us ___.",["laughing","to laugh","laugh"],2,"Make + object + bare infinitive."],
+ ["He admitted ___ the answer from the internet.",["copying","to copy","copy"],0,"Admit is followed by a gerund."],
+ ["I forgot ___ my sister, so she was worried.",["calling","to call"],1,"Forget to do = забыть выполнить действие."],
+ ["I will never forget ___ the Northern Lights for the first time.",["seeing","to see"],0,"Forget doing = забыть / не забыть прошлое впечатление."],
+ ["Our teacher told us ___ the instructions carefully.",["reading","read","to read"],2,"Tell + object + to-infinitive."],
+ ["It's no use ___ about something you can't change.",["to worry","worry","worrying"],2,"It's no use + gerund."]
+ ]}
+};
+function renderBank(key){
+ const bank=banks[key],root=document.getElementById(bank.root);
+ root.innerHTML=bank.questions.map((q,i)=>`<div class="exercise" data-bank="${key}" data-index="${i}">
+ <div class="qtop"><span class="qnum">QUESTION ${String(i+1).padStart(2,'0')}</span><span class="small">${q[1].length===2?'Meaning / form':'Choose the correct pattern'}</span></div>
+ <div class="question">${q[0]}</div>
+ <div class="options">${q[1].map((v,j)=>`<button class="opt" data-choice="${j}" onclick="pickOption(this)">${v}</button>`).join('')}</div>
+ <div class="feedback"></div></div>`).join('');
+}
+function pickOption(btn){
+ btn.parentElement.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');
+}
+Object.keys(banks).forEach(renderBank);
+function checkSection(key){
+ const bank=banks[key],root=document.getElementById(bank.root);
+ let score=0,answered=0;
+ root.querySelectorAll('.exercise').forEach((el,i)=>{
+  const q=bank.questions[i],selected=el.querySelector('.opt.selected');
+  const has=!!selected,correct=has&&Number(selected.dataset.choice)===q[2];
+  if(has)answered++;if(correct)score++;
+  el.querySelectorAll('.opt').forEach((btn,j)=>{
+   btn.classList.remove('correct','wrong');
+   if(j===q[2])btn.classList.add('correct');
+   if(btn===selected&&!correct)btn.classList.add('wrong');
+  });
+  el.querySelector('.feedback').innerHTML=(correct?'<b style="color:#247a58">Correct! </b>':has?'<b style="color:#b34b61">Not quite. </b>':'<b>No answer. </b>')+q[3];
+ });
+ const box=document.getElementById(bank.score);box.style.display='block';
+ box.textContent=`Результат: ${score} / ${bank.questions.length}. Отвечено: ${answered} / ${bank.questions.length}. `+
+  (score===bank.questions.length?'Excellent! Без ошибок!':score>=bank.questions.length*.8?'Great job! Посмотри пояснения к ошибкам.':'Повтори соответствующий блок теории и попробуй ещё раз.');
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetSection(key){
+ renderBank(key);
+ const box=document.getElementById(banks[key].score);box.style.display='none';box.textContent='';
+}
+
+// Free-production practice: type the required verb pattern without multiple-choice hints.
+const typingData=[
+ ["I decided ___ (apply) for the course.","to apply","Decide + to-infinitive."],
+ ["She avoids ___ (talk) about her salary.","talking","Avoid + gerund."],
+ ["You must ___ (wear) a helmet.","wear","Modal verb + bare infinitive."],
+ ["They offered ___ (help) us with the move.","to help","Offer + to-infinitive."],
+ ["Would you mind ___ (wait) outside?","waiting","Mind + gerund."],
+ ["The joke made everyone ___ (laugh).","laugh","Make + object + bare infinitive."],
+ ["He promised ___ (call) me later.","to call","Promise + to-infinitive."],
+ ["I can't imagine ___ (live) without music.","living","Imagine + gerund."],
+ ["Our teacher asked us ___ (rewrite) the paragraph.","to rewrite","Ask + object + to-infinitive."],
+ ["She suggested ___ (take) a short break.","taking","Suggest + gerund."],
+ ["Let him ___ (finish) what he is saying.","finish","Let + object + bare infinitive."],
+ ["We managed ___ (find) the address.","to find","Manage + to-infinitive."],
+ ["He admitted ___ (make) a mistake.","making","Admit + gerund."],
+ ["I saw the dog ___ (jump) over the fence.","jump","See + object + bare infinitive for the complete action."],
+ ["Please remind me ___ (send) the email.","to send","Remind + object + to-infinitive."],
+ ["She kept ___ (ask) the same question.","asking","Keep + gerund."],
+ ["I remember ___ (meet) him at a conference.","meeting","Remember doing = помнить прошлую встречу."],
+ ["Remember ___ (lock) the door before you leave.","to lock","Remember to do = не забыть сделать."],
+ ["He stopped ___ (smoke) last year.","smoking","Stop doing = бросить / прекратить действие."],
+ ["We stopped ___ (buy) some water.","to buy","Stop to do = остановиться, чтобы сделать что-то."]
+];
+function renderTyping(){
+ const root=document.getElementById('typingQuestions');
+ root.innerHTML=typingData.map((q,i)=>`<div class="exercise" data-typing="${i}">
+ <div class="qtop"><span class="qnum">QUESTION ${String(i+1).padStart(2,'0')}</span><span class="small">Write the form</span></div>
+ <div class="question">${q[0]}</div>
+ <input type="text" autocomplete="off" placeholder="Впиши форму глагола">
+ <div class="feedback"></div></div>`).join('');
+}
+function checkTyping(){
+ let score=0,answered=0;
+ document.querySelectorAll('[data-typing]').forEach(el=>{
+  const i=+el.dataset.typing,q=typingData[i],input=el.querySelector('input'),v=input.value.trim();
+  const ok=v.toLowerCase().replace(/\s+/g,' ')===q[1];
+  if(v)answered++;if(ok)score++;
+  input.style.borderColor=ok?'#71b18e':v?'#d78b9a':'#ddd4e8';
+  el.querySelector('.feedback').innerHTML=(ok?'<b style="color:#247a58">Correct! </b>':v?'<b style="color:#b34b61">Correct answer: '+q[1]+'. </b>':'<b>No answer. </b>')+q[2];
+ });
+ const box=document.getElementById('typingScore');box.style.display='block';
+ box.textContent=`Результат: ${score} / ${typingData.length}. Введено ответов: ${answered} / ${typingData.length}.`;
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetTyping(){renderTyping();const b=document.getElementById('typingScore');b.style.display='none';b.textContent='';}
+renderTyping();
+
+// Match an English verb with its Russian translation, then classify the pair by pattern.
+const matchData=[
+ {w:'decide',t:'решать',p:'to'},
+ {w:'enjoy',t:'получать удовольствие',p:'ing'},
+ {w:'let',t:'позволять',p:'bare'},
+ {w:'manage',t:'суметь, справиться',p:'to'},
+ {w:'avoid',t:'избегать',p:'ing'},
+ {w:'make',t:'заставлять',p:'bare'},
+ {w:'promise',t:'обещать',p:'to'},
+ {w:'suggest',t:'предлагать',p:'ing'},
+ {w:'ask',t:'просить',p:'to'},
+ {w:'deny',t:'отрицать',p:'ing'},
+ {w:'refuse',t:'отказываться',p:'to'},
+ {w:'encourage',t:'поощрять, побуждать',p:'to'}
+];
+let selectedVerb=null,selectedTranslation=null,selectedPair=null;
+let pairStatus={};
+function shuffleMatch(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderPairChoices(){
+ const words=document.getElementById('matchWords'),translations=document.getElementById('matchTranslations');
+ words.innerHTML=shuffleMatch(matchData.map((x,i)=>({v:x.w,id:i}))).map(x=>`<button class="match-item" data-id="${x.id}" onclick="chooseVerb(this)">${x.v}</button>`).join('');
+ translations.innerHTML=shuffleMatch(matchData.map((x,i)=>({v:x.t,id:i}))).map(x=>`<button class="match-item" data-id="${x.id}" onclick="chooseTranslation(this)">${x.v}</button>`).join('');
+}
+function chooseVerb(btn){
+ if(btn.classList.contains('used'))return;
+ document.querySelectorAll('#matchWords .match-item').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');selectedVerb=+btn.dataset.id;
+}
+function chooseTranslation(btn){
+ if(btn.classList.contains('used'))return;
+ document.querySelectorAll('#matchTranslations .match-item').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');selectedTranslation=+btn.dataset.id;
+}
+function makeVerbPair(){
+ const feedback=document.getElementById('matchFeedback');
+ if(selectedVerb===null||selectedTranslation===null){feedback.textContent='Выбери один глагол и один перевод.';return;}
+ if(selectedVerb!==selectedTranslation){feedback.innerHTML='<b style="color:#b34b61">Это не пара.</b> Попробуй подобрать правильный перевод.';return;}
+ const id=selectedVerb;
+ if(pairStatus[id]){feedback.textContent='Эта пара уже собрана.';return;}
+ pairStatus[id]='pool';
+ document.querySelector(`#matchWords [data-id="${id}"]`).classList.add('used');
+ document.querySelector(`#matchTranslations [data-id="${id}"]`).classList.add('used');
+ document.querySelector(`#matchWords [data-id="${id}"]`).classList.remove('selected');
+ document.querySelector(`#matchTranslations [data-id="${id}"]`).classList.remove('selected');
+ selectedVerb=null;selectedTranslation=null;
+ addPairChip(id,'pairPool');
+ feedback.innerHTML='<b style="color:#247a58">Пара собрана!</b> Теперь перетащи её в колонку TO, -ING или BARE.';
+}
+function addPairChip(id,targetId){
+ const d=matchData[id],chip=document.createElement('div');
+ chip.className='pair-chip';chip.draggable=true;chip.dataset.id=id;chip.tabIndex=0;
+ chip.innerHTML=`<strong>${d.w}</strong><span>${d.t}</span>`;
+ chip.addEventListener('dragstart',e=>{if(pairStatus[id]==='correct'){e.preventDefault();return;}e.dataTransfer.setData('text/plain',String(id));selectedPair=id;});
+ chip.addEventListener('click',e=>{
+  if(pairStatus[id]==='correct')return;
+  document.querySelectorAll('.pair-chip.picked').forEach(x=>x.classList.remove('picked'));
+  chip.classList.add('picked');selectedPair=id;
+  document.getElementById('matchFeedback').textContent='Пара выбрана. Теперь нажми на колонку TO, -ING или BARE.';
+ });
+ document.getElementById(targetId).appendChild(chip);
+}
+function dropPair(id,pattern){
+ if(id===null||id===undefined||pairStatus[id]!=='pool')return;
+ const feedback=document.getElementById('matchFeedback');
+ if(matchData[id].p!==pattern){
+  feedback.innerHTML='<b style="color:#b34b61">Пока неверно.</b> Подумай, какую форму требует этот глагол.';
+  const chip=document.querySelector(`.pair-chip[data-id="${id}"]`);
+  if(chip){chip.classList.remove('picked');}
+  selectedPair=null;return;
+ }
+ pairStatus[id]='correct';
+ const target={to:'dropTo',ing:'dropIng',bare:'dropBare'}[pattern];
+ const chip=document.querySelector(`.pair-chip[data-id="${id}"]`);
+ chip.classList.remove('picked');chip.classList.add('correct','cat-'+pattern);chip.draggable=false;
+ document.getElementById(target).appendChild(chip);
+ document.querySelector(`.drop-col[data-pattern="${pattern}"]`).classList.add('correct-zone');
+ selectedPair=null;
+ const done=Object.values(pairStatus).filter(x=>x==='correct').length;
+ document.getElementById('matchStatus').textContent=`Правильно распределено: ${done} из ${matchData.length}`;
+ feedback.innerHTML='<b style="color:#247a58">Верно!</b> '+matchData[id].w+' — '+matchData[id].t+' → '+pattern.toUpperCase()+'.';
+ if(done===matchData.length)feedback.innerHTML+='<br><b>Отлично! Все глаголы распределены правильно.</b>';
+}
+function tapDrop(pattern){if(selectedPair!==null)dropPair(selectedPair,pattern);}
+document.querySelectorAll('.drop-col').forEach(col=>{
+ col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('drag-over');});
+ col.addEventListener('dragleave',()=>col.classList.remove('drag-over'));
+ col.addEventListener('drop',e=>{
+  e.preventDefault();col.classList.remove('drag-over');
+  const id=Number(e.dataTransfer.getData('text/plain'));
+  dropPair(id,col.dataset.pattern);
+ });
+});
+function resetMatching(){
+ selectedVerb=null;selectedTranslation=null;selectedPair=null;pairStatus={};
+ document.querySelectorAll('.drop-items').forEach(x=>x.innerHTML='');
+ document.querySelectorAll('.drop-col').forEach(x=>x.classList.remove('correct-zone','drag-over'));
+ renderPairChoices();
+ document.getElementById('pairPool').innerHTML='<span class="small">Здесь появятся собранные пары.</span>';
+ document.getElementById('matchStatus').textContent='Правильно распределено: 0 из 12';
+ document.getElementById('matchFeedback').textContent='Начни с выбора глагола и перевода.';
+}
+resetMatching();
+</script></body></html>
