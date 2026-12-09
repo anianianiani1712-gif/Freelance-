@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion, Shows & Everyday Vocabulary — A2</title>
+<style>
+:root{--ink:#20243a;--muted:#697087;--blue:#dce7ff;--blue2:#b9ccf7;--yellow:#fff1a8;--yellow2:#f6df72;--pink:#f7c6df;--lav:#f5f4fb;--white:#fff;--line:#e7e8f0;--green:#d9f3d9}
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:34px max(22px,calc((100% - 1120px)/2)) 26px;background:linear-gradient(120deg,#e5edff,#fff5bf 90%);border-bottom:1px solid #e8e9f0}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#69749b;font-weight:800}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.04em}
+header p{max-width:720px;color:#535b73;margin:0}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+nav button,.btn{border:0;border-radius:999px;padding:10px 16px;font-weight:750;background:#eceef6;color:#414962;cursor:pointer}
+nav button.active{background:#242b45;color:white}
+.panel{display:none}.panel.active{display:block}
+h2{font-size:24px;letter-spacing:-.03em;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.filters button{border:1px solid var(--line);background:white;border-radius:999px;padding:7px 12px;cursor:pointer;color:#505873}
+.filters button.active{background:#242b45;color:white;border-color:#242b45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}
+.vcard{min-height:145px;border:1px solid #dfe3ee;border-radius:17px;padding:16px;text-align:left;cursor:pointer;position:relative;box-shadow:0 4px 12px #27304b0b;transition:.18s;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.vcard:hover{transform:translateY(-3px);box-shadow:0 9px 22px #27304b18}
+.vcard.blue{background:linear-gradient(145deg,var(--blue),#edf2ff)}
+.vcard.yellow{background:linear-gradient(145deg,var(--yellow),#fff8d8)}
+.vcard.pink{background:linear-gradient(145deg,#ffe1ef,#fff1f7)}
+.vcard .word{font-size:21px;font-weight:800;line-height:1.2}
+.vcard .hint{font-size:13px;color:#606982;margin-top:8px}
+.vcard .tap{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#727b93;margin-top:12px}
+.vcard .translation{display:none;font-size:17px;font-weight:750;margin-top:10px}
+.vcard.revealed .translation{display:block}
+.vcard.revealed .hint{display:none}
+.vcard .tag{position:absolute;right:12px;top:11px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#65708b}
+.quizbox{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:800px;box-shadow:0 6px 24px #28324b0a}
+.progress{height:7px;background:#edf0f7;border-radius:99px;overflow:hidden;margin:12px 0 22px}.progress span{display:block;height:100%;background:#8da8e8;width:0;transition:.2s}
+.qmeta{font-size:12px;color:#8189a0;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.question{font-size:23px;font-weight:800;line-height:1.25;margin:8px 0 18px}
+.answers{display:grid;gap:9px}
+.answer{border:1px solid #e1e5ef;background:#fff;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink)}
+.answer:hover{border-color:#9bb2eb;background:#f7f9ff}
+.answer.correct{background:#e5f6e8;border-color:#8bc998}.answer.wrong{background:#fff0ee;border-color:#e6a39c}
+.feedback{min-height:28px;font-weight:700;margin:14px 0 4px}
+.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn.primary{background:#242b45;color:white}.btn.soft{background:#edf1fb}
+textarea,input[type=text]{width:100%;border:1px solid #dfe3ed;border-radius:12px;padding:13px;font:inherit;background:#fff;color:var(--ink)}
+.task{padding:15px 0;border-bottom:1px solid #eceef4}.task:last-child{border:0}
+.task label{display:block;font-weight:750;margin-bottom:8px}
+.small{font-size:13px;color:var(--muted)}
+mark.pink{background:linear-gradient(transparent 35%,#f7c5df 35%,#f7c5df 88%,transparent 88%);padding:0 2px}
+mark.yellow{background:#fff0a5;padding:0 3px;border-radius:3px}
+mark.green{background:#d7f0c7;padding:0 3px;border-radius:3px}
+.wordbank{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{padding:6px 10px;border-radius:9px;background:#e6edff;font-size:13px}
+.result{font-weight:800;margin-top:12px}
+.promptgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}
+footer{margin-top:30px;color:#858ca0;font-size:12px;text-align:center}
+@media(max-width:600px){main{padding:18px 14px 50px}.quizbox{padding:17px}.question{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">A2 vocabulary workout · interactive practice</div>
+  <h1>Fashion, shows & everyday life</h1>
+  <p>Learn the words from the lesson, check their meanings and practise using them in simple sentences. Tap a card to reveal its Russian meaning.</p>
+</header>
+<main>
+<nav>
+ <button class="active" data-tab="cards">Vocabulary cards</button>
+ <button data-tab="quiz">Quick quiz</button>
+ <button data-tab="gaps">Complete the sentences</button>
+ <button data-tab="translate">Translate & use</button>
+ <button data-tab="speaking">Speaking</button>
+</nav>
+
+<section id="cards" class="panel active">
+ <h2>Vocabulary cards</h2><p class="sub">Blue cards = clothes, beauty & travel. Yellow cards = useful phrases and expressions. Pink cards = highlighted words from the reading.</p>
+ <div class="filters">
+  <button class="active" data-filter="all">All words</button><button data-filter="blue">Blue cards</button><button data-filter="yellow">Yellow cards</button><button data-filter="pink">Pink highlights</button>
+ </div>
+ <div class="grid" id="cardGrid"></div>
+ <p class="small">Tip: say the word or phrase aloud before revealing the translation.</p>
+</section>
+
+<section id="quiz" class="panel">
+ <h2>Quick quiz</h2><p class="sub">Choose the correct meaning. Questions are shuffled each time you restart.</p>
+ <div class="quizbox">
+  <div class="qmeta" id="quizMeta">Question 1</div><div class="progress"><span id="quizProgress"></span></div>
+  <div class="question" id="quizQuestion"></div><div class="answers" id="quizAnswers"></div>
+  <div class="feedback" id="quizFeedback"></div>
+  <div class="rowbtn"><button class="btn primary" id="nextQ" disabled>Next question</button><button class="btn soft" id="restartQ">Start again</button></div>
+  <div class="result" id="quizResult"></div>
+ </div>
+</section>
+
+<section id="gaps" class="panel">
+ <h2>Complete the sentences</h2><p class="sub">Choose a word from the box and type it in the gap. Use each answer once.</p>
+ <div class="quizbox">
+  <div class="wordbank" id="wordBank"></div>
+  <div id="gapTasks"></div>
+  <div class="rowbtn"><button class="btn primary" id="checkGaps">Check answers</button><button class="btn soft" id="resetGaps">Try again</button></div>
+  <div class="result" id="gapResult"></div>
+ </div>
+</section>
+
+<section id="translate" class="panel">
+ <h2>Translate & use</h2><p class="sub">Translate the sentences into English. Then compare with the sample answer.</p>
+ <div class="quizbox" id="translateTasks"></div>
+</section>
+
+<section id="speaking" class="panel">
+ <h2>Speak up!</h2><p class="sub">Answer in 2–4 sentences. Try to use at least two words from the vocabulary cards.</p>
+ <div class="promptgrid">
+  <div class="prompt"><b>1. Clothes & shopping</b><p>What do you usually wear at home? What do you keep in your makeup bag?</p><span class="small">Use: homewear, slippers, nightgown, cosmetics, attractive</span></div>
+  <div class="prompt"><b>2. Fashion shows</b><p>Would you like to walk down a runway? Why / why not?</p><span class="small">Use: confident, experience, competition, make an impression</span></div>
+  <div class="prompt"><b>3. Weddings</b><p>What do brides usually wear in your country? Would you like to walk down the aisle in a cathedral?</p><span class="small">Use: bride, walk down the aisle, matching sets</span></div>
+  <div class="prompt"><b>4. Travel</b><p>Do you prefer a window seat or an aisle seat? Why?</p><span class="small">Use: aisle seat, window seat, comfortable</span></div>
+  <div class="prompt"><b>5. Opinions</b><p>What makes a person attractive? Is experience more important than appearance?</p><span class="small">Use: a pro, incredible, perfect choice</span></div>
+  <div class="prompt"><b>6. Personal experience</b><p>Have you ever seen a fashion show? What was impressive about it?</p><span class="small">Use: I have never seen…, showstopper, make a big impression</span></div>
+ </div>
+</section>
+<footer>Read · remember · practise · speak</footer>
+</main>
+<script>
+const vocab = [
+ // BLUE
+ ["bathrobe","халат","A piece of clothing you wear after a shower or before bed.","blue","Clothes & home"],
+ ["homewear","домашняя одежда","Comfortable clothes you wear at home.","blue","Clothes & home"],
+ ["nightgown","ночная рубашка","A dress you wear in bed.","blue","Clothes & home"],
+ ["slippers","тапочки","Soft shoes you wear inside the house.","blue","Clothes & home"],
+ ["underwear","нижнее бельё","Clothes you wear under your other clothes.","blue","Clothes & home"],
+ ["bra","бюстгальтер","A piece of underwear worn by women.","blue","Clothes & home"],
+ ["panties","трусики","Women’s or girls’ underwear.","blue","Clothes & home"],
+ ["lingerie","женское нижнее бельё","Beautiful or special underwear.","blue","Clothes & home"],
+ ["matching sets","комплекты в одном стиле","Two or more things that look good together.","blue","Clothes & home"],
+ ["goods","товары","Things that are made or sold.","blue","Shopping"],
+ ["cosmetics & accessories","косметика и аксессуары","Beauty products and small items you wear or use.","blue","Beauty"],
+ ["body cream / mist / lotion","крем / мист / лосьон для тела","Products you put on your skin.","blue","Beauty"],
+ ["perfume","духи","A liquid with a pleasant smell that you put on your body.","blue","Beauty"],
+ ["keychain","брелок","A small object attached to your keys.","blue","Accessories"],
+ ["makeup bag","косметичка","A small bag for makeup.","blue","Beauty"],
+ ["genuine leather","натуральная кожа","Real animal leather, not artificial material.","blue","Materials"],
+ ["window seat","место у окна","A seat next to the window on a plane or train.","blue","Travel"],
+ ["aisle seat","место у прохода","A seat next to the passage between rows.","blue","Travel"],
+ // YELLOW
+ ["DIY (do it yourself)","сделай сам / своими руками","Making or fixing something yourself.","yellow","Useful phrases"],
+ ["I have never seen…","Я никогда не видел(а)…","Use this to talk about an experience you have not had.","yellow","Useful phrases"],
+ ["I have never heard…","Я никогда не слышал(а)…","Use this to talk about something you have not heard.","yellow","Useful phrases"],
+ ["I have never been…","Я никогда не был(а)…","Use this to talk about a place you have not visited.","yellow","Useful phrases"],
+ ["walk down the aisle","идти к алтарю","To walk towards the front of a church at a wedding.","yellow","Weddings"],
+ ["competition","конкурс; соревнование; конкуренция","An event where people try to be the best.","yellow","Shows & work"],
+ ["high competition","высокая конкуренция","A situation where many people want the same thing.","yellow","Shows & work"],
+ ["low competition","низкая конкуренция","A situation where not many people compete.","yellow","Shows & work"],
+ ["a sweet revenge","сладкая месть","A satisfying way to get back at someone (phrase from the board).","yellow","Useful phrases"],
+ ["low-quality service","некачественное обслуживание","Service that is not good.","yellow","Shopping"],
+ ["attractive","привлекательный","Pleasant to look at; interesting.","yellow","Describing people"],
+ ["make a big impression","произвести большое впечатление","To make people notice and remember you.","yellow","Useful phrases"],
+ ["make an impression","произвести впечатление","To cause people to remember or notice you.","yellow","Useful phrases"],
+ // PINK highlighted / annotated reading words
+ ["showstopper","нечто эффектное; фурор","Something or someone that gets a lot of attention because it is amazing.","pink","Reading highlights"],
+ ["a pro","профессионал","A person who is very good at an activity.","pink","Reading highlights"],
+ ["a star in the making","будущая звезда; восходящая звезда","Someone who may become famous or successful.","pink","Reading highlights"],
+ ["stunning","сногсшибательный; потрясающий","Extremely beautiful or impressive.","pink","Reading notes"],
+ ["gorgeous","великолепный; очень красивый","Very beautiful.","pink","Reading notes"],
+ ["confident","уверенный в себе","Feeling sure about yourself and your abilities.","pink","Reading notes"],
+ ["glamorous","гламурный; эффектный","Attractive and exciting, often in a fashionable way.","pink","Reading notes"],
+ ["proud of someone","гордиться кем-либо","To feel happy because someone has done something good.","pink","Reading notes"],
+ ["incredible","невероятный","Very difficult to believe; amazing.","pink","Reading notes"],
+ ["impressive","впечатляющий","Making you admire something or someone.","pink","Reading notes"],
+ ["heel","каблук","The raised part of a shoe.","pink","Reading notes"],
+ ["get caught","зацепиться; попасться","To become stuck on something.","pink","Reading notes"],
+ ["crack","трещина","A thin line where something is broken.","pink","Reading notes"],
+ ["recover","восстановиться; прийти в себя","To become well or normal again after a problem.","pink","Reading notes"],
+ ["predict","предсказывать","To say what you think will happen in the future.","pink","Reading notes"],
+ ["experience","опыт","Knowledge or skill from doing something.","pink","Reading notes"],
+ ["deserve","заслуживать","To be worth getting something because of what you did.","pink","Reading notes"],
+ ["opportunity","возможность","A chance to do something.","pink","Reading notes"],
+ ["choose — choice","выбирать — выбор","Choose is a verb; choice is a noun.","pink","Word family"]
+];
+const grid=document.getElementById('cardGrid');
+function renderCards(filter='all'){
+ grid.innerHTML='';
+ vocab.filter(v=>filter==='all'||v[3]===filter).forEach(v=>{
+  const c=document.createElement('button');c.className='vcard '+v[3];
+  c.innerHTML=`<span class="tag">${v[4]}</span><span class="word">${v[0]}</span><span class="hint">${v[2]}</span><span class="translation">${v[1]}</span><span class="tap">Tap to reveal translation ↗</span>`;
+  c.addEventListener('click',()=>c.classList.toggle('revealed'));grid.appendChild(c);
+ });
+}
+renderCards();
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCards(b.dataset.filter)}));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+const quizSet=[
+["bathrobe","халат",["тапочки","ночная рубашка","халат"]],
+["nightgown","ночная рубашка",["бюстгальтер","ночная рубашка","косметичка"]],
+["matching sets","комплекты в одном стиле",["комплекты в одном стиле","натуральная кожа","нижнее бельё"]],
+["aisle seat","место у прохода",["место у окна","место у прохода","место в середине"]],
+["walk down the aisle","идти к алтарю",["идти по подиуму","идти к алтарю","идти домой"]],
+["competition","конкурс; соревнование",["возможность","конкурс; соревнование","опыт"]],
+["attractive","привлекательный",["уверенный","привлекательный","невероятный"]],
+["showstopper","нечто эффектное; фурор",["трещина","фурор","каблук"]],
+["a pro","профессионал",["профессионал","новичок","победитель"]],
+["stunning","сногсшибательный",["сногсшибательный","некачественный","домашний"]],
+["proud of someone","гордиться кем-либо",["предсказывать","гордиться кем-либо","зацепиться"]],
+["opportunity","возможность",["конкуренция","выбор","возможность"]],
+["genuine leather","натуральная кожа",["искусственная кожа","натуральная кожа","хлопок"]],
+["make a big impression","произвести большое впечатление",["произвести большое впечатление","сделать своими руками","идти к алтарю"]],
+["a star in the making","будущая звезда",["будущая звезда","сладкая месть","низкая конкуренция"]]
+];
+let qi=0,score=0,answered=false,order=[];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(){qi=0;score=0;order=shuffle(quizSet);document.getElementById('quizResult').textContent='';showQ()}
+function showQ(){
+ answered=false;let q=order[qi];document.getElementById('quizMeta').textContent=`Question ${qi+1} of ${order.length} · Score ${score}`;
+ document.getElementById('quizProgress').style.width=`${qi/order.length*100}%`;
+ document.getElementById('quizQuestion').textContent=`What does “${q[0]}” mean?`;
+ document.getElementById('quizFeedback').textContent='';document.getElementById('nextQ').disabled=true;
+ document.getElementById('nextQ').textContent=qi===order.length-1?'See result':'Next question';
+ let opts=shuffle(q[2]);let box=document.getElementById('quizAnswers');box.innerHTML='';
+ opts.forEach(o=>{let b=document.createElement('button');b.className='answer';b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;let ok=o===q[1];if(ok)score++;b.classList.add(ok?'correct':'wrong');[...box.children].forEach(x=>{if(x.textContent===q[1])x.classList.add('correct')});document.getElementById('quizFeedback').textContent=ok?'Correct! ✓':`Not quite. The correct answer is: ${q[1]}`;document.getElementById('nextQ').disabled=false;};box.appendChild(b)});
+}
+document.getElementById('nextQ').onclick=()=>{if(!answered)return;if(qi<order.length-1){qi++;showQ()}else{document.getElementById('quizProgress').style.width='100%';document.getElementById('quizMeta').textContent='Quiz completed';document.getElementById('quizQuestion').textContent=`Your score: ${score} / ${order.length}`;document.getElementById('quizAnswers').innerHTML='';document.getElementById('quizFeedback').textContent=score>=12?'Great work! Keep using the words in your own sentences.':'Good start! Review the cards and try once more.';document.getElementById('nextQ').disabled=true;document.getElementById('quizResult').textContent='';}};
+document.getElementById('restartQ').onclick=startQuiz;startQuiz();
+
+const gaps=[
+["She put on her ________ after taking a shower.","bathrobe"],
+["I wear comfortable ________ when I stay at home.","homewear"],
+["I keep my lipstick and mascara in my ________.","makeup bag"],
+["The bride will ________ at the church during the wedding.","walk down the aisle"],
+["I prefer an ________ because I can get up easily.","aisle seat"],
+["Her dress was amazing. She looked ________.","stunning"],
+["There is a lot of ________ for this job because many people want it.","competition"],
+["She stayed calm and solved the problem like ________.","a pro"],
+["This bag is made of ________, not artificial material.","genuine leather"],
+["The new model made a big ________ on the audience.","impression"]
+];
+const bank=document.getElementById('wordBank');shuffle(gaps.map(x=>x[1])).forEach(w=>{let s=document.createElement('span');s.className='chip';s.textContent=w;bank.appendChild(s)});
+const gapWrap=document.getElementById('gapTasks');
+function renderGaps(){gapWrap.innerHTML='';gaps.forEach((g,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<label>${i+1}. ${g[0]}</label><input type="text" data-gap="${i}" placeholder="Type the missing word or phrase">`;gapWrap.appendChild(d)});document.getElementById('gapResult').textContent=''}
+renderGaps();
+document.getElementById('checkGaps').onclick=()=>{let n=0;gaps.forEach((g,i)=>{let el=document.querySelector(`[data-gap="${i}"]`);let ok=el.value.trim().toLowerCase()===g[1].toLowerCase();el.style.borderColor=ok?'#76bd88':'#e19a91';if(ok)n++});document.getElementById('gapResult').textContent=`You got ${n} out of ${gaps.length} correct.`};
+document.getElementById('resetGaps').onclick=renderGaps;
+
+const translations=[
+["Она выглядела уверенной и великолепной.","She looked confident and gorgeous."],
+["Я никогда не был(а) на показе мод.","I have never been to a fashion show."],
+["У этой сумки натуральная кожа.","This bag is made of genuine leather."],
+["Она зацепилась каблуком за трещину.","Her heel got caught in a crack."],
+["Я горжусь тобой!","I am proud of you!"],
+["Это была прекрасная возможность.","It was a great opportunity."],
+["Она восстановилась как профессионал.","She recovered like a pro."],
+["Её выступление произвело большое впечатление.","Her performance made a big impression."]
+];
+const trans=document.getElementById('translateTasks');
+translations.forEach((t,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<label>${i+1}. ${t[0]}</label><textarea rows="2" placeholder="Write your English translation here…"></textarea><button class="btn soft revealSample" style="margin-top:8px">Show sample answer</button><p class="sample" hidden><mark class="green">${t[1]}</mark></p>`;d.querySelector('button').onclick=()=>{let p=d.querySelector('.sample');p.hidden=!p.hidden;d.querySelector('button').textContent=p.hidden?'Show sample answer':'Hide sample answer'};trans.appendChild(d)});
+</script>
+</body></html>
